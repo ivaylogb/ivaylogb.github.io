@@ -12,3 +12,6 @@
 !.prettierrc
 !eslint.config.js
 !README.md
+
+# Preserve the prebuilt browser assets exactly as released.
+/public/lab/

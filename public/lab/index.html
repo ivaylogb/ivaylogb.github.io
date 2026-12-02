@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab | Ivaylo Bahtchevanov</title>
+  <meta name="description" content="Interactive replays based on past AI projects">
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://ivaylogb.github.io/lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lab | Ivaylo Bahtchevanov">
+  <meta property="og:description" content="Interactive replays based on past AI projects">
+  <meta property="og:url" content="https://ivaylogb.github.io/lab/">
+  <meta property="og:image" content="https://ivaylogb.github.io/lab/sre/preview.png">
+  <meta property="og:image:alt" content="Incident Replay showing the service map, evidence, and proposed actions.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab | Ivaylo Bahtchevanov">
+  <meta name="twitter:description" content="Interactive replays based on past AI projects">
+  <meta name="twitter:image" content="https://ivaylogb.github.io/lab/sre/preview.png">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 100%;
+      line-height: 1.55;
+      color: #20262d;
+      background: #fff;
+      --muted: #515b65;
+      --line: #dce1e5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main, footer {
+      width: min(68rem, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+    main { padding-top: clamp(2.75rem, 6vw, 5.25rem); }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font-size: clamp(2.75rem, 5vw, 3.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      font-weight: 650;
+    }
+    .intro p {
+      margin-top: 0.65rem;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--muted);
+    }
+    .projects {
+      margin-top: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 0.875rem;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgb(26 36 46 / 6%);
+    }
+    .preview {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .details {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: start;
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+    h2 {
+      font-size: clamp(1.4rem, 2vw, 1.65rem);
+      line-height: 1.25;
+      font-weight: 640;
+      letter-spacing: -0.025em;
+    }
+    .details p { margin-top: 0.55rem; color: var(--muted); }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.875rem 1.5rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
+    }
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.19em;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid #155ca2; outline-offset: 4px; }
+    .replay {
+      display: inline-block;
+      padding: 0.7rem 1.05rem;
+      border-radius: 0.45rem;
+      color: #fff;
+      background: #252c32;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .replay:hover { background: #414b54; }
+    .write-up { display: grid; justify-items: start; gap: 0.1rem; }
+    .write-up time { color: var(--muted); font-size: 0.875rem; }
+    footer {
+      margin-top: clamp(2rem, 4vw, 3rem);
+      padding: 1.15rem 0 2.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    @media (max-width: 48rem) {
+      main, footer { max-width: 34rem; }
+      .projects { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Lab</h1>
+      <p>Interactive replays based on past AI projects</p>
+    </header>
+    <section class="projects" aria-label="Project replays">
+      <article aria-labelledby="incident-replay">
+        <img class="preview" src="sre/preview.png" width="1200" height="630" alt="Incident workspace with a service map, evidence linked to a diagnosis, and actions grouped by risk.">
+        <div class="details">
+          <h2 id="incident-replay">Incident Replay</h2>
+          <p>An interactive replay of an AI SRE. It investigates with evidence, takes steering from engineers, acts within risk limits, and learns from each incident.</p>
+          <div class="links">
+            <a class="replay" href="sre/" aria-label="Open the replay for Incident Replay">Open the replay</a>
+            <div class="write-up">
+              <a href="https://ivaylogb.github.io/posts/running-an-ai-sre-on-the-claude-platform" aria-label="Read the write-up for Incident Replay">Read the write-up</a>
+              <time datetime="2026-03-17" aria-label="Write-up published March 17, 2026">March 17, 2026</time>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article aria-labelledby="persona-simulator">
+        <img class="preview" src="personas/preview.png" width="1200" height="630" alt="Two bill screens under a friction heatmap and the results of simulated support conversations.">
+        <div class="details">
+          <h2 id="persona-simulator">Persona Simulator</h2>
+          <p>An interactive replay of a persona simulator. Synthetic customers test a product design and a customer-facing AI agent before real customers do.</p>
+          <div class="links">
+            <a class="replay" href="personas/" aria-label="Open the replay for Persona Simulator">Open the replay</a>
+            <div class="write-up">
+              <a href="https://ivaylogb.github.io/posts/persona-simulator" aria-label="Read the write-up for Persona Simulator">Read the write-up</a>
+              <time datetime="2026-03-12" aria-label="Write-up published March 12, 2026">March 12, 2026</time>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer><a href="https://ivaylogb.github.io/">Back to the blog</a></footer>
+</body>
+</html>
