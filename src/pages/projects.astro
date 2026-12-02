@@ -2,112 +2,511 @@
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-
-const projects = [
+const featured = [
   {
+    id: "personas",
     name: "Persona Simulator",
-    description:
-      "A grounded simulation system for testing how realistic user personas respond to product experiences and AI agents before launch.",
-    links: [
-      {
-        label: "Read article",
-        href: "/posts/persona-simulator/",
-        external: false,
-      },
-    ],
+    discipline: "Product simulation",
+    summary:
+      "Compare how simulated customers read two versions of a bill. In the agent replay, see where a card dispute assistant misses a customer’s second request.",
+    article: "https://ivaylogb.github.io/posts/persona-simulator/",
+    date: "2026-03-12",
+    label: "Mar 12, 2026",
+    image: "/assets/projects/bill-comparison.webp",
+    width: 1436,
+    height: 1120,
+    alt: "Two versions of a bill show the same total with different explanations of its fees.",
+    crop: "persona-shot",
+    caption: "Two ways to explain the same late fee.",
   },
   {
+    id: "sre",
     name: "AI SRE Agent",
-    description:
-      "An incident-response agent that gathers production evidence, develops root-cause hypotheses, and routes proposed actions through human approval.",
-    links: [
-      {
-        label: "Read article",
-        href: "/posts/running-an-ai-sre-on-the-claude-platform/",
-        external: false,
-      },
-    ],
+    discipline: "Incident response",
+    summary:
+      "Follow a checkout failure from a bad deploy to an approved restart. In a separate incident, an engineer asks the agent to check the cache, and the diagnosis changes.",
+    article:
+      "https://ivaylogb.github.io/posts/running-an-ai-sre-on-the-claude-platform/",
+    date: "2026-03-17",
+    label: "Mar 17, 2026",
+    image: "/assets/projects/checkout-investigation.webp",
+    width: 1200,
+    height: 750,
+    alt: "The incident service map flags checkout-api as failing, between the API gateway and its downstream services.",
+    crop: "sre-shot",
+    caption: "Checkout memory reaches 98% after a deploy.",
   },
-  {
-    name: "CostSegNow",
-    description:
-      "A self-service cost segregation tool that turns rental-property details into accelerated-depreciation estimates and downloadable reports.",
-    links: [
-      {
-        label: "Live site",
-        href: "https://costsegnow.vercel.app/",
-        external: true,
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/ivaylogb/costseg-pro",
-        external: true,
-      },
-    ],
-  },
-  {
-    name: "Pluma",
-    description:
-      "A CLI that routes developer-product failures across funnel, agent-evaluation, and integration-trace diagnostics, then combines the evidence into one report.",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/ivaylogb/pluma",
-        external: true,
-      },
-    ],
-  },
+];
+const routes = [
+  { layout: "desktop-routes", order: ["replay", "article"] },
+  { layout: "mobile-routes", order: ["article", "replay"] },
 ];
 ---
 
 <Layout title="Projects | Ivaylo Bahtchevanov">
   <Header />
-  <main id="main-content" class="app-layout">
-    <section class="border-b border-border pt-12 pb-9">
-      <p class="text-sm font-semibold tracking-widest text-accent uppercase">
-        Portfolio
-      </p>
-      <h1
-        class="mt-3 max-w-2xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
-      >
-        Projects
-      </h1>
-      <p class="mt-5 max-w-[68ch] text-lg leading-8 text-subtle">
-        Applied AI systems and engineering tools I’ve designed and built.
-      </p>
-    </section>
+  <main id="main-content" class="portfolio app-layout">
+    <header class="portfolio-intro">
+      <h1>Projects</h1>
+      <p>AI systems, research, and engineering tools I’ve worked on.</p>
+      <p class="device-note">Interactive replays work best on a laptop.</p>
+    </header>
 
-    <section aria-labelledby="selected-projects" class="pt-11 pb-6">
-      <h2 id="selected-projects" class="text-2xl font-semibold tracking-tight">
-        Selected projects
-      </h2>
-      <ul class="mt-5 divide-y divide-border border-y border-border">
-        {
-          projects.map(project => (
-            <li class="py-7 sm:py-8">
-              <h3 class="text-2xl font-semibold tracking-tight">
-                {project.name}
-              </h3>
-              <p class="mt-3 max-w-[74ch] text-lg leading-8 text-subtle">
-                {project.description}
-              </p>
-              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                {project.links.map(link => (
-                  <a
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                    class="font-medium text-accent hover:underline"
-                  >
-                    {link.label} <span aria-hidden="true">→</span>
-                  </a>
-                ))}
+    {
+      featured.map(project => (
+        <article
+          class="feature"
+          data-project={project.id}
+          aria-labelledby={project.id + "-title"}
+        >
+          <div class="project-copy">
+            <p class="discipline">{project.discipline}</p>
+            <h2 id={project.id + "-title"}>{project.name}</h2>
+            <p class="summary">{project.summary}</p>
+            {routes.map(route => (
+              <div class:list={["routes", route.layout]}>
+                {route.order.map(action =>
+                  action === "replay" ? (
+                    <a
+                      class="replay"
+                      href={"/lab/" + project.id + "/"}
+                      aria-label={"Open the replay for " + project.name}
+                      data-astro-reload
+                    >
+                      Open the replay
+                    </a>
+                  ) : (
+                    <span class="article-route">
+                      <a
+                        class="writing"
+                        href={project.article}
+                        aria-label={"Read the " + project.name + " write-up"}
+                      >
+                        Read the write-up
+                      </a>
+                      <time datetime={project.date}>{project.label}</time>
+                    </span>
+                  )
+                )}
               </div>
-            </li>
-          ))
-        }
-      </ul>
+            ))}
+          </div>
+          <figure class="project-figure">
+            <>
+              <div class:list={["shot", project.crop]}>
+                <img
+                  src={project.image}
+                  width={project.width}
+                  height={project.height}
+                  alt={project.alt}
+                />
+              </div>
+              <figcaption>{project.caption}</figcaption>
+            </>
+          </figure>
+        </article>
+      ))
+    }
+    <section
+      id="optimization"
+      class="project-group"
+      aria-labelledby="optimization-title"
+    >
+      <h2 id="optimization-title" class="group-title">Optimization</h2>
+      <div class="research-grid">
+        <article data-project="gepa" class="research">
+          <h3>Tuning an evaluator with GEPA</h3>
+          <p class="summary">
+            I used failed examples to revise the instructions an evaluator uses
+            to grade conversations. On 20 held-out examples, the revised prompt
+            graded 18 correctly, up from 17.
+          </p>
+          <div class="research-link">
+            <a
+              href="https://ivaylogb.github.io/posts/what-happens-after-an-eval-fails/"
+              >Read the GEPA write-up</a
+            ><time datetime="2026-03-24">Mar 24, 2026</time>
+          </div>
+        </article>
+        <article data-project="alphapo" class="research">
+          <h3>Reward shaping with AlphaPO</h3>
+          <p class="summary">
+            During preference training, a model can start assigning lower
+            probability to the answers we want it to favor. We tested how
+            changing the shape of the reward affects that behavior.
+          </p>
+          <div class="research-link">
+            <a
+              href="https://ivaylogb.github.io/posts/reward-shape-matters-alphapo/"
+              >Read the AlphaPO write-up</a
+            ><time datetime="2026-02-20">Feb 20, 2026</time>
+          </div>
+        </article>
+      </div>
     </section>
+    <div class="tool-grid">
+      <article
+        class="tool"
+        data-project="costseg"
+        aria-labelledby="costseg-title"
+      >
+        <p class="discipline">Real estate</p><h2 id="costseg-title">
+          CostSegNow
+        </h2>
+        <p class="summary">
+          Rental property owners can enter their property details, estimate
+          accelerated depreciation, and download a cost segregation report.
+        </p>
+        <div class="tool-routes">
+          <a href="https://costsegnow.vercel.app/">Try the tool</a><a
+            href="https://github.com/ivaylogb/costseg-pro">GitHub</a>
+        </div>
+      </article>
+      <article class="tool" data-project="pluma" aria-labelledby="pluma-title">
+        <p class="discipline">Developer tooling</p><h2 id="pluma-title">
+          Pluma
+        </h2>
+        <p class="summary">
+          A command-line tool for investigating failures across product funnels,
+          agent evaluations, and integration traces.
+        </p>
+        <div class="tool-routes">
+          <a href="https://github.com/ivaylogb/pluma">GitHub</a><a
+            href="https://ivaylogb.github.io/posts/spec-stainless/"
+            >Read the SDK write-up</a>
+        </div>
+      </article>
+    </div>
   </main>
   <Footer />
 </Layout>
+<style>
+  .portfolio {
+    padding-block: clamp(2rem, 4.2vw, 3.5rem) 2.5rem;
+  }
+  .portfolio h1,
+  .portfolio h2,
+  .portfolio p,
+  .portfolio figure {
+    margin: 0;
+  }
+  .portfolio-intro {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.65rem;
+  }
+  .portfolio-intro h1 {
+    font-size: clamp(2.3rem, 4.8vw, 3.1rem);
+    letter-spacing: -0.052em;
+    line-height: 1.08;
+    font-weight: 650;
+  }
+  .portfolio-intro p {
+    color: var(--subtle);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-top: 0.65rem;
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .portfolio .discipline {
+    font-size: 0.875rem;
+    font-weight: 550;
+    color: var(--subtle);
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
+  }
+  .portfolio h2 {
+    font-size: clamp(1.5rem, 2.75vw, 1.8rem);
+    line-height: 1.18;
+    font-weight: 650;
+    letter-spacing: -0.037em;
+  }
+  .portfolio .summary {
+    color: var(--foreground);
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .routes,
+  .tool-routes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.15rem;
+    margin-top: 1.05rem;
+  }
+  .portfolio a {
+    font-weight: 600;
+    text-underline-offset: 0.23em;
+  }
+  .portfolio a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .portfolio .replay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.65rem;
+    padding: 0.48rem 0.88rem;
+    border-radius: 0.38rem;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.94rem;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .portfolio .replay:hover {
+    background: var(--accent);
+  }
+  .portfolio .writing,
+  .tool-routes a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+  .portfolio .writing:hover,
+  .tool-routes a:hover {
+    text-decoration-color: currentColor;
+  }
+  .article-route {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+  .article-route time {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--subtle);
+    margin-top: 0.16rem;
+  }
+  .project-figure {
+    min-width: 0;
+  }
+  .shot {
+    position: relative;
+    aspect-ratio: 1.94;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    isolation: isolate;
+    border: 1px solid var(--border);
+  }
+  .shot img {
+    position: absolute;
+    display: block;
+    height: auto;
+    max-width: none;
+  }
+  .persona-shot {
+    background: #fff;
+  }
+  .persona-shot img {
+    width: 113%;
+    top: -27%;
+    left: -1.5%;
+  }
+  .sre-shot {
+    background: #121b23;
+  }
+  .sre-shot img {
+    width: 480%;
+    left: -38%;
+    top: -145%;
+  }
+  .project-figure figcaption {
+    font-size: 0.8125rem;
+    color: var(--subtle);
+    line-height: 1.4;
+    margin-top: 0.45rem;
+  }
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+    padding-top: 1.75rem;
+  }
+  .tool {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .tool h2 {
+    font-size: 1.43rem;
+  }
+  .tool-routes {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    font-size: 0.95rem;
+    gap: 0.7rem 1.15rem;
+  }
+  .portfolio .device-note {
+    display: none;
+  }
+  @media (max-width: 1023px) {
+    .portfolio .device-note {
+      display: block;
+      color: var(--subtle);
+      font-size: 0.8125rem;
+      margin-top: 0.55rem;
+    }
+    .portfolio .replay {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+    .portfolio .replay:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+  @media (max-width: 620px) {
+    .portfolio {
+      padding-top: 1.75rem;
+    }
+    .feature {
+      grid-template-columns: 1fr;
+      gap: 1.05rem;
+      padding: 1.5rem 0;
+    }
+    .project-figure {
+      grid-column: 1;
+    }
+    .shot {
+      aspect-ratio: 2.6;
+    }
+    .tool-grid {
+      grid-template-columns: 1fr;
+      padding-top: 0;
+    }
+    .tool {
+      padding: 1.45rem 0;
+    }
+    .tool + .tool {
+      border-top: 1px solid var(--border);
+    }
+    .routes {
+      gap: 1rem;
+    }
+    .sre-shot img {
+      top: -111%;
+    }
+    .persona-shot img {
+      top: -42%;
+    }
+  }
+  .mobile-routes {
+    display: none;
+  }
+  .project-group {
+    padding: 1.75rem 0 1.85rem;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 1.5rem;
+  }
+  .portfolio .group-title {
+    font-size: 1.45rem;
+    letter-spacing: -0.035em;
+  }
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin-top: 1.15rem;
+  }
+  .research {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .research h3 {
+    font-size: 1.12rem;
+    font-weight: 650;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .research .summary {
+    margin-top: 0.45rem;
+  }
+  .research-link {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+  .research-link a {
+    color: var(--accent);
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+  .research-link a:hover {
+    text-decoration-color: currentColor;
+  }
+  .research time {
+    color: var(--subtle);
+    font-size: 0.8125rem;
+  }
+  @media (max-width: 620px) {
+    .research-grid {
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+    .project-group {
+      padding: 1.55rem 0;
+    }
+    .research-link {
+      padding-top: 0.55rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    .desktop-routes {
+      display: none;
+    }
+    .mobile-routes {
+      display: flex;
+      align-items: flex-start;
+    }
+    .mobile-routes .writing {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.65rem;
+      background: var(--foreground);
+      color: var(--background);
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.38rem;
+      text-decoration: none;
+    }
+    .mobile-routes .article-route time {
+      margin: 0.25rem 0 0;
+    }
+    .mobile-routes .replay,
+    .mobile-routes .replay:hover {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      text-decoration: underline;
+      padding: 0.45rem 0;
+    }
+    .portfolio-intro .device-note {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      margin-top: 0.5rem;
+    }
+    .sre-shot {
+      aspect-ratio: 1.94;
+    }
+    .sre-shot img {
+      top: -145%;
+    }
+  }
+</style>
