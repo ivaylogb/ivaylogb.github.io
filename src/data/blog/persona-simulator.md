@@ -3,6 +3,8 @@ author: Ivaylo Bahtchevanov
 pubDatetime: 2026-03-12T10:00:00Z
 title: "Persona Simulator: Predicting How Users Will React Before You Ship"
 slug: persona-simulator
+ogImage: https://ivaylogb.github.io/lab/personas/preview.png
+ogImageAlt: Two bill designs with a friction heatmap and simulated support conversations marked pass or fail.
 featured: true
 draft: false
 tags: []

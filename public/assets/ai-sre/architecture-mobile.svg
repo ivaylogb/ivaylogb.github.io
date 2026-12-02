@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="m" viewBox="0 0 620 690" role="img" aria-label="Mobile view: alert to triage to investigator to action plane, over shared bank-owned state">
+<svg xmlns="http://www.w3.org/2000/svg" class="m" viewBox="0 0 620 690" role="img" aria-label="Mobile view: alert to triage to investigator to action plane, over shared, persistent state">
   <defs><marker id="m1k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a17"/></marker></defs>
   <rect x="40" y="14" width="540" height="88" rx="20" fill="#ffffff" stroke="#1a1a17" stroke-width="1.6"/>
   <text x="310" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="600" fill="#1a1a17">Alert / Slack</text>

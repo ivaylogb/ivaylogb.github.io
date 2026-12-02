@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="m" viewBox="0 0 620 600" role="img" aria-label="Mobile view: everything except inference stays inside the bank">
+<svg xmlns="http://www.w3.org/2000/svg" class="m" viewBox="0 0 620 600" role="img" aria-label="Mobile view: everything except inference stays on our infrastructure">
   <defs><marker id="m2k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a17"/></marker></defs>
   <rect x="32" y="14" width="556" height="250" rx="20" fill="#ffffff" stroke="#1a1a17" stroke-width="1.6"/>
-  <text x="58" y="50" font-family="ui-monospace,Menlo,monospace" font-size="14" letter-spacing="1.5" fill="#6b6b66">INSIDE THE BANK</text>
+  <text x="58" y="50" font-family="ui-monospace,Menlo,monospace" font-size="14" letter-spacing="1.5" fill="#6b6b66">OUR INFRASTRUCTURE</text>
   <text x="58" y="92" font-family="-apple-system,'Segoe UI',sans-serif" font-size="17" fill="#26251f">Agent SDK harness &#183; loop, hooks, permissions</text>
   <text x="58" y="126" font-family="-apple-system,'Segoe UI',sans-serif" font-size="17" fill="#26251f">MCP tools &#183; session files we hold</text>
   <text x="58" y="160" font-family="-apple-system,'Segoe UI',sans-serif" font-size="17" fill="#26251f">incident index &#183; secrets, never in prompts</text>

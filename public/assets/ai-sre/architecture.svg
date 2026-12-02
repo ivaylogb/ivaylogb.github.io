@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="d" viewBox="0 0 1240 540" role="img" aria-label="End-to-end architecture: alert to triage on the Messages API, to an Agent SDK investigator, to a gated action plane, over shared bank-owned components that persist across sessions">
+<svg xmlns="http://www.w3.org/2000/svg" class="d" viewBox="0 0 1240 540" role="img" aria-label="End-to-end architecture: alert to triage on the Messages API, to an Agent SDK investigator, to a gated action plane, over shared infrastructure components that persist across sessions">
   <defs>
     <marker id="d1k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a17"/></marker>
     <marker id="d1c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D97757"/></marker>
@@ -42,7 +42,7 @@
 
   <rect x="110" y="320" width="1040" height="92" rx="16" fill="#F1EAE0"/>
   <text x="140" y="356" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#1a1a17">PERSISTENCE ACROSS SESSIONS</text>
-  <text x="140" y="378" font-family="-apple-system,'Segoe UI',sans-serif" font-size="12" fill="#6b6b66">bank-owned shared state</text>
+  <text x="140" y="378" font-family="-apple-system,'Segoe UI',sans-serif" font-size="12" fill="#6b6b66">persistent shared state</text>
 
   <rect x="392" y="349" width="140" height="34" rx="8" fill="#ffffff" stroke="#ddd6c8"/>
   <text x="462" y="371" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#1a1a17">incident index</text>

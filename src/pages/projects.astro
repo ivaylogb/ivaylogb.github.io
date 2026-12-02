@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+const description = "AI systems, research, and engineering tools I’ve worked on.";
 const featured = [
   {
     id: "personas",
@@ -43,12 +44,17 @@ const routes = [
 ];
 ---
 
-<Layout title="Projects | Ivaylo Bahtchevanov">
+<Layout
+  title="Projects | Ivaylo Bahtchevanov"
+  {description}
+  ogImage="/assets/projects/share.png"
+  ogImageAlt="Ivaylo Bahtchevanov, Projects. Persona Simulator compares two ways to show the same late fee."
+>
   <Header />
   <main id="main-content" class="portfolio app-layout">
     <header class="portfolio-intro">
       <h1>Projects</h1>
-      <p>AI systems, research, and engineering tools I’ve worked on.</p>
+      <p>{description}</p>
       <p class="device-note">Interactive replays work best on a laptop.</p>
     </header>
 
@@ -80,9 +86,9 @@ const routes = [
                       <a
                         class="writing"
                         href={project.article}
-                        aria-label={"Read the " + project.name + " write-up"}
+                        aria-label={"Read the " + project.name + " article"}
                       >
-                        Read the write-up
+                        Read the article
                       </a>
                       <time datetime={project.date}>{project.label}</time>
                     </span>
@@ -124,7 +130,7 @@ const routes = [
           <div class="research-link">
             <a
               href="https://ivaylogb.github.io/posts/what-happens-after-an-eval-fails/"
-              >Read the GEPA write-up</a
+              >Read the GEPA article</a
             ><time datetime="2026-03-24">Mar 24, 2026</time>
           </div>
         </article>
@@ -138,7 +144,7 @@ const routes = [
           <div class="research-link">
             <a
               href="https://ivaylogb.github.io/posts/reward-shape-matters-alphapo/"
-              >Read the AlphaPO write-up</a
+              >Read the AlphaPO article</a
             ><time datetime="2026-02-20">Feb 20, 2026</time>
           </div>
         </article>
@@ -173,7 +179,7 @@ const routes = [
         <div class="tool-routes">
           <a href="https://github.com/ivaylogb/pluma">GitHub</a><a
             href="https://ivaylogb.github.io/posts/spec-stainless/"
-            >Read the SDK write-up</a>
+            >Read the SDK article</a>
         </div>
       </article>
     </div>

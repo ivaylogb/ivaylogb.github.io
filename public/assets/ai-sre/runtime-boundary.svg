@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="d" viewBox="0 0 1240 520" role="img" aria-label="Runtime boundary: harness, tools, sessions, secrets, and the action gateway inside the bank; only inference at Anthropic; Managed Agents as the conditional path when residency terms fit">
+<svg xmlns="http://www.w3.org/2000/svg" class="d" viewBox="0 0 1240 520" role="img" aria-label="Runtime boundary: harness, tools, sessions, secrets, and the action gateway on our infrastructure; only inference at Anthropic; Managed Agents as the conditional path when residency terms fit">
   <defs>
     <marker id="d2k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a17"/></marker>
   </defs>
 
   <rect x="32" y="64" width="756" height="372" rx="20" fill="#ffffff" stroke="#1a1a17" stroke-width="1.5"/>
-  <text x="60" y="100" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.5" fill="#6b6b66">INSIDE THE BANK</text>
+  <text x="60" y="100" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.5" fill="#6b6b66">OUR INFRASTRUCTURE</text>
 
   <rect x="60" y="122" width="300" height="84" rx="14" fill="#141412"/>
   <text x="210" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="600" fill="#ffffff">Agent SDK harness</text>

@@ -5,12 +5,13 @@ title: Running an AI SRE on the Claude platform
 featured: true
 draft: false
 ogImage: https://ivaylogb.github.io/assets/ai-sre/og.png
+ogImageAlt: Running an AI SRE on the Claude platform. An alert flows through investigation to operational tools.
 tags:
   - agents
   - sre
   - claude
   - applied-ai
-description: How we built Ada, the agent that investigates production incidents using structured outputs, the Agent SDK, MCP, Skills, model routing, and a gated action plane.
+description: How we built an agent to investigate production incidents, test an engineer’s hunch, and propose a fix for review.
 ---
 
 <style>
@@ -73,9 +74,9 @@ description: How we built Ada, the agent that investigates production incidents 
 </style>
 
 <div class="sre-article">
-<p>Incident response at Nubank is largely automated. Bots open the incident, propose severity, create the Slack war room, page responders, file tickets, and schedule the review. The step that still depended on a senior engineer was investigation: using judgment and experience to turn the metrics, logs, traces, deploy history, and past incidents into a credible root&#8209;cause hypothesis, often at 3 a.m.</p>
+<p>When an alert fired, our bots opened an incident, proposed a severity, created the Slack channel, and paged responders. A senior engineer still had to work out what had gone wrong, often at 3 a.m., by piecing together metrics, logs, traces, deploy history, and past incidents.</p>
 
-<p>In 2025 we shipped a read&#8209;only investigation agent, internally called Ada, on a custom-built harness, because nothing hosted at the time had the durable, steerable sessions an investigation needs. Ada worked well enough to expose the problems that matter at the next stage. It could not search past incidents, could not be redirected mid&#8209;investigation, could not act on its conclusions, ran on infrastructure that consumed most of a two&#8209;person team, and had no reliable way to measure whether its diagnoses were correct.</p>
+<p>In 2025 we shipped Ada, a read&#8209;only investigation agent that ran on a custom harness. It could investigate a live incident, but engineers could not redirect it mid&#8209;investigation. It had no way to search past incidents or act on a diagnosis. Keeping the harness running took most of a two&#8209;person team’s time, and we had no reliable measure of how often the diagnosis was right.</p>
 
 <p>This post describes the v2 design. The core idea is simple: give the investigator enough freedom to follow the evidence, and keep every production action behind explicit controls.</p>
 
@@ -84,7 +85,7 @@ description: How we built Ada, the agent that investigates production incidents 
 <figure class="sre-figure">
 <picture>
   <source media="(max-width: 900px)" srcset="/assets/ai-sre/architecture-mobile.svg">
-  <img src="/assets/ai-sre/architecture.svg" alt="End-to-end architecture: alert to triage on the Messages API, to an Agent SDK investigator, to a gated action plane, over shared bank-owned components that persist across sessions" width="1240" height="540" loading="lazy" decoding="async">
+  <img src="/assets/ai-sre/architecture.svg" alt="End-to-end architecture: alert to triage on the Messages API, to an Agent SDK investigator, to a gated action plane, over shared components that preserve state across sessions" width="1240" height="540" loading="lazy" decoding="async">
 </picture>
 <figcaption>An alert acts as a typed envelope on the Messages API, an Agent SDK session investigates it, and any proposed action crosses a separate gated plane. Four shared components persist across sessions.</figcaption>
 </figure>
@@ -153,14 +154,14 @@ envelope = client.messages.create(
 
 <h2 id="investigation-runs-on-the-agent-sdk">The investigation runs on the Agent SDK</h2>
 
-<p>The runtime decision came down to where session state lives. Managed Agents, in beta as of late April 2026, fits a long investigation well: durable sessions, mid&#8209;run steering, and scheduled runs, and moving there from an SDK prototype is <a href="https://code.claude.com/docs/en/agent-sdk/overview"> a common transition path</a>. We did not start there because Managed Agents keeps the session, the conversation history, its outputs, and tool execution on Anthropic's infrastructure. The hosted form is also ineligible for zero data retention. For a bank, those execution and retention boundaries decided the initial implementation design.</p>
+<p>We chose the <a href="https://code.claude.com/docs/en/agent-sdk/overview">Agent SDK</a> because we needed to keep incident sessions on our infrastructure. In April 2026, the Managed Agents beta kept session history and outputs on Anthropic’s infrastructure, where its tools also ran. The hosted runtime did not meet our zero data retention requirement.</p>
 
 <figure class="sre-figure">
 <picture>
   <source media="(max-width: 900px)" srcset="/assets/ai-sre/runtime-boundary-mobile.svg">
-  <img src="/assets/ai-sre/runtime-boundary.svg" alt="Runtime boundary: harness, tools, sessions, secrets, and the action gateway inside the bank; only inference at Anthropic; Managed Agents as the conditional path when residency terms fit" width="1240" height="520" loading="lazy" decoding="async">
+  <img src="/assets/ai-sre/runtime-boundary.svg" alt="Runtime boundary: harness, tools, sessions, secrets, and the action gateway on our infrastructure; only inference at Anthropic; Managed Agents as the conditional path when residency terms fit" width="1240" height="520" loading="lazy" decoding="async">
 </picture>
-<figcaption>Prompts and completions are the only traffic that crosses the boundary. Session state, tools, secrets, and write authority stay on bank infrastructure. Managed Agents remains a conditional path when the residency terms fit.</figcaption>
+<figcaption>Prompts and completions are the only traffic that crosses the boundary. Session state, tools, secrets, and write authority stay on our infrastructure. Managed Agents remains a conditional path when the residency terms fit.</figcaption>
 </figure>
 
 <p>The Agent SDK provides the same loop, tools, and context management that power Claude Code, running in our process, with session state as JSONL files we hold. Skills load from the filesystem, MCP servers attach as configuration, and hooks let us enforce policy in code around every tool call. A simplified version of the investigator setup:</p>
@@ -263,10 +264,10 @@ tools = [
 ]
 ```
 
-<p>We keep telemetry on bank infrastructure. MCP&#8209;connector tools cannot be called programmatically, so the snippet above defines the reads as plain custom tools. The limit applies to the connector; the MCP servers attached through the Agent SDK are unaffected. The managed container also retains execution artifacts for up to 30 days. For this data, the investigator runs the same pattern behind one bank&#8209;side tool. <code>run_analysis</code> takes the program Claude writes, executes it in a network&#8209;restricted sandbox next to the read APIs, and returns only what it prints. Claude's side is unchanged:</p>
+<p>We kept raw telemetry on our own infrastructure. MCP&#8209;connector tools cannot be called programmatically, so the snippet above defines the reads as plain custom tools. The limit applies to the connector; the MCP servers attached through the Agent SDK are unaffected. The managed container also retains execution artifacts for up to 30 days. For this data, the investigator runs the same pattern through a single tool beside the telemetry store. <code>run_analysis</code> takes the program Claude writes, executes it in a network&#8209;restricted sandbox next to the read APIs, and returns only what it prints. Claude's side is unchanged:</p>
 
 ```python
-# Code Claude writes; executes in the bank-side sandbox.
+# Code Claude writes; executes in the local telemetry sandbox.
 import json
 
 deploys = json.loads(await get_recent_deploys({"service": "checkout", "hours": 6}))
@@ -457,7 +458,7 @@ description: Investigate checkout-svc incidents. Use when an alert names
 
 <h2 id="where-it-goes-next">Where it goes next</h2>
 
-<p>The system splits work into separately measurable jobs. One classifies, one investigates, one verifies each diagnosis, one advises a stalled session, one scores replays, and one writes incident lessons back into the Skill catalog through pull requests. Each job has a narrow responsibility, a typed output, and bounded authority. Diagnosis itself now follows that shape and can be called by other agents. The next experiment asks whether multiple independent investigations improve the hardest cases.</p>
+<p>The system splits work into separately measurable jobs. One classifies, one investigates, one verifies each diagnosis, one advises a stalled session, one scores replays, and one writes incident lessons back into the Skill catalog through pull requests. Each job has a narrow responsibility, a typed output, and bounded authority. Diagnosis itself now follows that shape and can be called by other agents. We designed a replay experiment to test whether independent investigations would improve the diagnosis on the hardest cases.</p>
 
 <p>Teams usually tune two levers once an agent works: model choice and run length. A third option is to run several independent attempts and select among them. We can test that strategy through replay before using it on live incidents. The eval store holds 5,200 reconciled incidents whose fixtures answer every read and whose true cause is verified. The experiment replays a stratified sample three ways through the Agent SDK with the same envelope and fixtures. A judge scores each final hypothesis against the verified cause and remains blind to attempt identity. Three runs across a 300&#8209;incident sample cost roughly six hundred dollars at the median investigation price.</p>
 
@@ -492,7 +493,7 @@ either way    the result publishes with this protocol attached
 <ol class="takeaways">
 <li>Choose the runtime by deployment constraint first, capability second. For us, session&#8209;state residency settled the question before feature comparison started, which put the investigation on the Agent SDK, with Managed Agents as the hosted form of the same design.</li>
 <li>Right&#8209;size every call. Bounded tasks run as single Messages API calls with structured outputs. The open&#8209;ended investigation uses an agent session, and the largest model is reserved for stalled cases.</li>
-<li>Keep raw telemetry out of the context window. Code performs the filtering through programmatic tool calling where retention terms fit and a bank&#8209;side sandbox where they do not. Tool Search limits the initial catalog, and evidence objects keep telemetry dumps out of model context.</li>
+<li>Keep raw telemetry out of the context window. Code performs the filtering through programmatic tool calling where retention terms fit and a sandbox on our own infrastructure where they do not. Tool Search limits the initial catalog, and evidence objects keep telemetry dumps out of model context.</li>
 <li>Put procedures in Skills and authority in code. A Skill, a prompt, or a tool annotation can make the agent smarter; none of them can authorize an action.</li>
 <li>Keep approval outside the checker. The grader bounces unsupported claims back into the session, posts a flagged result after repeated failure, and reconciles its verdicts like any other label.</li>
 <li>Label every diagnosis twice, once in the moment and once against the verified postmortem, and only compute accuracy over the verified set.</li>
